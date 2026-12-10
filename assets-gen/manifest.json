@@ -1,0 +1,110 @@
+{
+  "project": "OM Nướng × MISA CukCuk e-magazine",
+  "generator": "built-in image_gen; local PIL/chroma-key post-processing",
+  "files": [
+    {
+      "file": "assets-gen/hero-keyart.png",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "prompt": "Use case: photorealistic-natural; bright premium Vietnamese barbecue-and-technology scene from slightly overhead. Rustic wood table, terracotta charcoal grill with lemongrass-marinated beef, banana leaves and blue-white ceramic bowls; abstract blue tablet and small QR card at right; thin blue data light mingling with smoke; left/center airy for title; no text/logo/watermark/people.",
+      "processing": "Built-in image_gen output copied to assets-gen; no AI text/logos requested."
+    },
+    {
+      "file": "assets-gen/hero-keyart-portrait.png",
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGB",
+      "prompt": "Use case: photorealistic-natural; portrait premium Vietnamese barbecue-and-technology scene. Keep upper 40% bright and calm for mobile title; detailed terracotta grill, lemongrass beef, ceramic, abstract blue device and QR in lower half; thin blue data light; no text/logo/watermark/people.",
+      "processing": "Built-in image_gen output copied to assets-gen; no AI text/logos requested."
+    },
+    {
+      "file": "assets-gen/ill-qr-order.png",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "prompt": "Use case: photorealistic-natural; close-up OM dining table, anonymous hand scans an abstract QR card on clear acrylic stand next to terracotta grill; blurred warm string lights and greenery; abstract phone UI; no readable text/logo/watermark/face.",
+      "processing": "Built-in image_gen output copied to assets-gen; no AI text/logos requested."
+    },
+    {
+      "file": "assets-gen/ill-invoice-flow.png",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "prompt": "Use case: photorealistic-natural; blank curled receipt on rustic wood, trailing end dissolves into luminous blue data ribbons and abstract grid tiles traveling to blurred laptop; warm Vietnamese restaurant detail; no readable text/numbers/logo/watermark.",
+      "processing": "Built-in image_gen output copied to assets-gen; no AI text/logos requested."
+    },
+    {
+      "file": "assets-gen/ill-night-support.png",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "prompt": "Use case: photorealistic-natural; bright reassuring late-night Vietnamese restaurant garden, mostly empty wood tables, warm string lights and a blue-glowing abstract-screen phone on a plain wooden counter; no people/text/logo/signs/watermark.",
+      "processing": "Built-in image_gen output copied to assets-gen; no AI text/logos requested."
+    },
+    {
+      "file": "assets-gen/ill-chain-map.png",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "prompt": "Use case: infographic-diagram; refined flat-isometric Ho Chi Minh City-inspired cream/beige map with thin Saigon River, exactly 10 green branch nodes connected by curved blue lines to one central blue node; no labels/text/numbers/logo/watermark.",
+      "processing": "Built-in image_gen output copied to assets-gen; no AI text/logos requested."
+    },
+    {
+      "file": "assets-gen/cut-clay-grill.png",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "prompt": "Use case: product-mockup; small terracotta charcoal grill with empty metal grate and glowing coals, isolated on solid #ff00ff chroma-key background; no food/shadow/text/logo/watermark. Alpha removed locally.",
+      "processing": "Built-in image_gen chroma-key source followed by remove_chroma_key.py (--auto-key border --soft-matte --despill); alpha corners validated."
+    },
+    {
+      "file": "assets-gen/cut-banana-leaf.png",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "prompt": "Use case: product-mockup; single fresh banana leaf diagonal, isolated on solid #ff00ff chroma-key background; no shadow/text/logo/watermark. Alpha removed locally.",
+      "processing": "Built-in image_gen chroma-key source followed by remove_chroma_key.py (--auto-key border --soft-matte --despill); alpha corners validated."
+    },
+    {
+      "file": "assets-gen/cut-herbs.png",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "prompt": "Use case: product-mockup; tied lemongrass bundle with red chilies and kaffir lime leaves, isolated on solid #ff00ff chroma-key background; no shadow/text/logo/watermark. Alpha removed locally.",
+      "processing": "Built-in image_gen chroma-key source followed by remove_chroma_key.py (--auto-key border --soft-matte --despill); alpha corners validated."
+    },
+    {
+      "file": "assets-gen/cut-qr-card.png",
+      "width": 1199,
+      "height": 1312,
+      "mode": "RGBA",
+      "prompt": "Use case: product-mockup; angled clear acrylic QR ordering card with abstract non-scannable blue geometric grid, isolated on #00ff00 chroma-key background; no readable text/logo/watermark. Alpha removed locally.",
+      "processing": "Built-in image_gen chroma-key source followed by remove_chroma_key.py (--auto-key border --soft-matte --despill); alpha corners validated."
+    },
+    {
+      "file": "assets-gen/cut-ceramic-bowl.png",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "prompt": "Use case: product-mockup; empty traditional blue-and-white glazed ceramic bowl, 3/4 view, isolated on #00ff00 chroma-key background; no shadow/text/logo/watermark. Alpha removed locally.",
+      "processing": "Built-in image_gen chroma-key source followed by remove_chroma_key.py (--auto-key border --soft-matte --despill); alpha corners validated."
+    },
+    {
+      "file": "assets-gen/og-thumbnail.jpg",
+      "width": 1200,
+      "height": 630,
+      "mode": "RGB",
+      "prompt": "Use case: ads-marketing; generated no-text bright warm charcoal-and-blue-data-light key visual, composited in PIL with unaltered real team event photo (crop + mild warmth only), OM and MISA CukCuk source logos, and exact Vietnamese copy.",
+      "processing": "PIL composite v2: hero key visual + full five-person source/photos/p26.jpg crop, Phudu variable font explicitly set to weight 800, cleaned transparent MISA logo, and supplied Vietnamese copy with CTA. v2.1 places every text line from its true font.getbbox() bounds, enforces 22px/28px line gaps, and asserts no text-bbox collisions before save."
+    },
+    {
+      "file": "assets-gen/og-thumbnail-square.jpg",
+      "width": 1080,
+      "height": 1080,
+      "mode": "RGB",
+      "prompt": "Use case: ads-marketing; generated no-text bright warm charcoal-and-blue-data-light key visual, composited in PIL with unaltered real team event photo (crop + mild warmth only), OM and MISA CukCuk source logos, and exact Vietnamese copy.",
+      "processing": "PIL composite v2: hero key visual + full five-person source/photos/p26.jpg crop, Phudu variable font explicitly set to weight 800, cleaned transparent MISA logo, and supplied Vietnamese copy with CTA. v2.1 places every text line from its true font.getbbox() bounds, enforces 22px/28px line gaps, and asserts no text-bbox collisions before save."
+    }
+  ]
+}

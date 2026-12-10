@@ -1,0 +1,9 @@
+# E-magazine · OM Nướng × MISA CukCuk
+
+Bài e-magazine fullscreen kể câu chuyện OM Nướng (4 → 10 chi nhánh) chọn MISA CukCuk.
+
+- Demo: https://om-nuong-misa-cukcuk.netlify.app
+- Chạy local: `npm install && npm run dev` → http://localhost:8140
+- Tri thức dự án: xem [`memory-bank/`](memory-bank/README.md) (đọc `11-coding-rules.md` trước khi sửa).
+
+Thư mục: `site/` (trang deploy) · `motion/` (Remotion) · `assets-gen/` (ảnh Codex) · `source/` (tư liệu gốc) · `scripts/` · `briefs/` (brief giao Codex).

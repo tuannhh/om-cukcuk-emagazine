@@ -1,0 +1,16 @@
+{
+  "name": "om-cukcuk-emagazine",
+  "private": true,
+  "version": "1.0.0",
+  "description": "E-magazine OM Nướng × MISA CukCuk",
+  "scripts": {
+    "images": "python3 scripts/build_images.py",
+    "vendor": "node scripts/copy_vendor.mjs",
+    "dev": "python3 -m http.server 8140 -d site",
+    "deploy": "npx -y netlify-cli deploy --prod --dir site"
+  },
+  "devDependencies": {
+    "gsap": "^3.13.0",
+    "lenis": "^1.3.0"
+  }
+}

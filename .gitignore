@@ -1,0 +1,6 @@
+node_modules/
+motion/node_modules/
+.netlify/
+.DS_Store
+motion/render.log
+assets-gen/*.log
