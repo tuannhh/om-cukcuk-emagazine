@@ -52,3 +52,7 @@ Khi kiểm thử bằng script cuộn + chụp, thêm `wait` 1s trước khi ch�
 
 ## 14. Facebook giữ thumbnail cũ theo URL
 - Làm lại thumbnail: chạy `assets-gen/rebuild_thumbnail_v4.py` (Codex viết), tăng `OG_VERSION` trong `scripts/build_images.py`, sửa 3 thẻ `og:image`/`twitter:image` trong index.html sang tên mới, deploy, rồi bấm "Scrape Again" trong Facebook Sharing Debugger.
+
+## 15. SplitText tách dòng chỉ một lần
+- Dòng bị "kẹt" theo bề ngang lúc tải (xoay máy, kéo cửa sổ → chữ ngắt sớm, bên phải trống). Dùng `autoSplit: true` + `onSplit: (self) => gsap.from(self.lines, …)`.
+- SplitText ghi `text-align:start` vào từng dòng → muốn căn giữa phải ép `text-align:center !important` cho `p > div, p > div > div`.

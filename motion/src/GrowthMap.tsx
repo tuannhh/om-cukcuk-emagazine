@@ -58,7 +58,7 @@ export const GrowthMap: React.FC<{ vertical?: boolean }> = ({ vertical = false }
 
   const textBox = vertical
     ? { left: 90, top: 120, width: width - 180 }
-    : { left: 120, top: 170, width: 640 };
+    : { left: 120, top: 170, width: 800 };
 
   return (
     <AbsoluteFill style={{ background: C.paper, fontFamily: FONT.body, color: C.ink }}>
@@ -291,21 +291,22 @@ export const GrowthMap: React.FC<{ vertical?: boolean }> = ({ vertical = false }
       </div>
 
       {/* khối chữ */}
-      <div style={{ position: 'absolute', ...textBox, opacity: titleIn, transform: `translateY(${(1 - titleIn) * 30}px)` }}>
+      <div style={{ position: 'absolute', ...textBox, textAlign: vertical ? 'center' : 'left', opacity: titleIn, transform: `translateY(${(1 - titleIn) * 30}px)` }}>
         <div style={{ fontSize: 22, letterSpacing: 4, fontWeight: 800, color: C.green }}>BẢN ĐỒ TĂNG TRƯỞNG</div>
         <div
           style={{
             fontFamily: FONT.display,
             fontWeight: 700,
-            fontSize: vertical ? 74 : 70,
-            lineHeight: 1.14,
-            marginTop: 18,
+            fontSize: vertical ? 66 : 60,
+            lineHeight: 1.2,
+            whiteSpace: 'nowrap',
+            marginTop: 20,
             color: C.deep,
           }}
         >
           Một đầu mối quản lý cho cả chuỗi
         </div>
-        <div style={{ display: 'flex', alignItems: 'flex-end', gap: 20, marginTop: vertical ? 30 : 40 }}>
+        <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: vertical ? 'center' : 'flex-start', gap: 20, marginTop: vertical ? 34 : 40 }}>
           <div
             style={{
               fontFamily: FONT.display,
@@ -314,13 +315,13 @@ export const GrowthMap: React.FC<{ vertical?: boolean }> = ({ vertical = false }
               lineHeight: 0.8,
               color: C.green,
               transform: `scale(${0.9 + 0.1 * bump})`,
-              transformOrigin: 'left bottom',
+              transformOrigin: vertical ? 'center bottom' : 'left bottom',
               minWidth: vertical ? 250 : 270,
             }}
           >
             {String(count).padStart(2, '0')}
           </div>
-          <div style={{ paddingBottom: 14 }}>
+          <div style={{ paddingBottom: 14, textAlign: 'left' }}>
             <div style={{ fontFamily: FONT.display, fontSize: 46, fontWeight: 700, color: C.deep }}>chi nhánh</div>
             <div style={{ fontSize: 24, fontWeight: 500, color: '#4b5b55', marginTop: 4 }}>OM Nướng · TP.HCM</div>
           </div>

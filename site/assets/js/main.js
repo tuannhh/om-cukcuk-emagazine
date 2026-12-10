@@ -288,8 +288,11 @@
         gsap.from(st.words, { yPercent: 110, duration: 1.2, stagger: 0.045, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 85%' } });
       });
       $$('[data-split-lines]').forEach((p) => {
-        const st = new window.SplitText(p, { type: 'lines', mask: 'lines', wordDelimiter: ' ', reduceWhiteSpace: false, prepareText: keepNbsp });
-        gsap.from(st.lines, { yPercent: 105, duration: 1.3, stagger: 0.1, ease: 'expo.out', scrollTrigger: { trigger: p, start: 'top 82%' } });
+        // autoSplit: tách dòng lại khi đổi khổ màn hình (xoay máy, kéo cửa sổ) để chữ không kẹt ở bề ngang cũ
+        new window.SplitText(p, {
+          type: 'lines', mask: 'lines', wordDelimiter: ' ', reduceWhiteSpace: false, prepareText: keepNbsp, autoSplit: true,
+          onSplit: (self) => gsap.from(self.lines, { yPercent: 105, duration: 1.3, stagger: 0.1, ease: 'expo.out', scrollTrigger: { trigger: p, start: 'top 82%' } }),
+        });
       });
       ST.refresh();
     });
