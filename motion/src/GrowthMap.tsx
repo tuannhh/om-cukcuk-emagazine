@@ -40,7 +40,7 @@ const quad = (a: Pt, c: Pt, b: Pt, t: number): Pt => ({
 
 export const GrowthMap: React.FC<{ vertical?: boolean }> = ({ vertical = false }) => {
   const frame = useCurrentFrame();
-  const { fps, width, height } = useVideoConfig();
+  const { fps, width, height, durationInFrames } = useVideoConfig();
 
   const center: Pt = vertical ? { x: width / 2, y: height * 0.63 } : { x: width * 0.69, y: height * 0.53 };
   const rx = vertical ? 420 : 470;
@@ -342,6 +342,15 @@ export const GrowthMap: React.FC<{ vertical?: boolean }> = ({ vertical = false }
           </div>
         </div>
       </div>
+      {/* mờ dần cuối clip về đúng nền khung đầu để vòng lặp nối liền */}
+      <AbsoluteFill
+        style={{
+          background: C.paper,
+          opacity: interpolate(frame, [durationInFrames - 26, durationInFrames - 2], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }),
+        }}
+      >
+        <AbsoluteFill style={{ backgroundImage: `radial-gradient(${C.beige} 1.6px, transparent 1.6px)`, backgroundSize: '34px 34px', opacity: 0.7 }} />
+      </AbsoluteFill>
     </AbsoluteFill>
   );
 };

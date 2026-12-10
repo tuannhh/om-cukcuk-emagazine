@@ -28,3 +28,12 @@ Trong `<img>` currentColor thành đen → luôn dùng bản `-green`/`-white`.
 
 ## 8. Ảnh chụp màn hình của trình duyệt trong app có thể trễ 1 bước
 Khi kiểm thử bằng script cuộn + chụp, thêm `wait` 1s trước khi chụp; cuộn bằng `__lenis.scrollTo(y,{immediate:true})`.
+
+## 9. Từ ghép tiếng Việt bị tách dòng ("kiểm / soát", "phần / mềm")
+- Trình duyệt ngắt dòng ở mọi dấu cách; tiếng Việt mỗi âm tiết cách nhau nên từ ghép bị tách.
+- Cách làm: `python3 scripts/vn_nowrap.py site/index.html` nối âm tiết bằng U+00A0 theo danh sách `WORDS` (chạy lại an toàn). **Sửa nội dung xong phải chạy lại**, thêm từ mới vào `WORDS`.
+- Bẫy kèm: GSAP SplitText mặc định `reduceWhiteSpace: true` dùng `/\s+/` → biến U+00A0 thành dấu cách thường. Trong `main.js` mọi SplitText phải có `wordDelimiter: ' ', reduceWhiteSpace: false, prepareText: keepNbsp`.
+- Kiểm tra: đoạn JS dò từng chỗ xuống dòng (cặp "cuối dòng / đầu dòng") ở 1440 và 375 px, soát bằng mắt.
+
+## 10. Glyph "Ể" của Phudu
+- Dấu hỏi trên chữ Ê hoa của Phudu ở cỡ nhỏ trông gần giống dấu sắc ("ĐỂ" ~ "ĐẾ"). Mã ký tự đúng (U+1EC3) — là thiết kế font, không phải lỗi dữ liệu.

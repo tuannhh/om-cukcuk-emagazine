@@ -2,6 +2,8 @@
    Thư viện: GSAP + ScrollTrigger + SplitText, Lenis (cuộn mượt) */
 (() => {
   'use strict';
+  // giữ dấu cách không ngắt (U+00A0) giữa âm tiết của từ ghép khi SplitText tách chữ
+  const keepNbsp = (t) => t.replace(/[ \t\n\r]+/g, ' ');
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -71,17 +73,11 @@
       };
       pick();
       matchMedia('(max-width: 760px)').addEventListener('change', pick);
-      const replay = v.parentElement.querySelector('[data-replay]');
-      v.addEventListener('ended', () => replay?.classList.add('is-show'));
-      replay?.addEventListener('click', () => {
-        v.currentTime = 0;
-        v.play();
-        replay.classList.remove('is-show');
-      });
+      v.loop = true;
       new IntersectionObserver(
         ([e]) => {
           if (e.isIntersecting && e.intersectionRatio > 0.45) {
-            if (v.paused && !v.ended) v.play().catch(() => {});
+            if (v.paused) v.play().catch(() => {});
           } else if (!v.paused) v.pause();
         },
         { threshold: [0, 0.45, 0.8] }
@@ -200,7 +196,7 @@
     const tl = g.timeline({ defaults: { ease: 'expo.out' } });
     let words = [];
     if (window.SplitText) {
-      const st = new window.SplitText('[data-hero-title] .l', { type: 'words', mask: 'words' });
+      const st = new window.SplitText('[data-hero-title] .l', { type: 'words', mask: 'words', wordDelimiter: ' ', reduceWhiteSpace: false, prepareText: keepNbsp });
       words = st.words;
     }
     tl.fromTo('.arch', { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.6, ease: 'expo.inOut', clearProps: 'clipPath' }, 0)
@@ -288,11 +284,11 @@
   if (window.SplitText) {
     document.fonts.ready.then(() => {
       $$('[data-split]').forEach((h) => {
-        const st = new window.SplitText(h, { type: 'words', mask: 'words' });
+        const st = new window.SplitText(h, { type: 'words', mask: 'words', wordDelimiter: ' ', reduceWhiteSpace: false, prepareText: keepNbsp });
         gsap.from(st.words, { yPercent: 110, duration: 1.2, stagger: 0.045, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 85%' } });
       });
       $$('[data-split-lines]').forEach((p) => {
-        const st = new window.SplitText(p, { type: 'lines', mask: 'lines' });
+        const st = new window.SplitText(p, { type: 'lines', mask: 'lines', wordDelimiter: ' ', reduceWhiteSpace: false, prepareText: keepNbsp });
         gsap.from(st.lines, { yPercent: 105, duration: 1.3, stagger: 0.1, ease: 'expo.out', scrollTrigger: { trigger: p, start: 'top 82%' } });
       });
       ST.refresh();
