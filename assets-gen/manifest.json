@@ -95,16 +95,16 @@
       "width": 1200,
       "height": 630,
       "mode": "RGB",
-      "prompt": "Use case: ads-marketing; generated no-text bright warm charcoal-and-blue-data-light key visual, composited in PIL with unaltered real team event photo (crop + mild warmth only), OM and MISA CukCuk source logos, and exact Vietnamese copy.",
-      "processing": "PIL composite v2: hero key visual + full five-person source/photos/p26.jpg crop, Phudu variable font explicitly set to weight 800, cleaned transparent MISA logo, and supplied Vietnamese copy with CTA. v2.1 places every text line from its true font.getbbox() bounds, enforces 22px/28px line gaps, and asserts no text-bbox collisions before save."
+      "prompt": "PIL-only social-share composite; original p19 team photograph tightly aspect-cropped around all six faces, provided logos, exact Vietnamese copy, and no AI image generation or modification of real people.",
+      "processing": "PIL composite v4.1: bright cream OM e-magazine layout with original source/photos/p19.jpg (tight aspect-matched crop plus 3.5% saturation, 2.5% brightness and 1.5% contrast only), supplied transparent OM/MISA CukCuk logos, BarlowCondensedCaps and Be Vietnam Pro. The large orange/blue blocks were replaced with small edge botanical and muted-beige dot details; real painted font.getbbox() bounds are used for all Vietnamese text and collisions are asserted."
     },
     {
       "file": "assets-gen/og-thumbnail-square.jpg",
       "width": 1080,
       "height": 1080,
       "mode": "RGB",
-      "prompt": "Use case: ads-marketing; generated no-text bright warm charcoal-and-blue-data-light key visual, composited in PIL with unaltered real team event photo (crop + mild warmth only), OM and MISA CukCuk source logos, and exact Vietnamese copy.",
-      "processing": "PIL composite v2: hero key visual + full five-person source/photos/p26.jpg crop, Phudu variable font explicitly set to weight 800, cleaned transparent MISA logo, and supplied Vietnamese copy with CTA. v2.1 places every text line from its true font.getbbox() bounds, enforces 22px/28px line gaps, and asserts no text-bbox collisions before save."
+      "prompt": "PIL-only social-share composite; original p19 team photograph tightly aspect-cropped around all six faces, provided logos, exact Vietnamese copy, and no AI image generation or modification of real people.",
+      "processing": "PIL composite v4.1: bright cream OM e-magazine layout with original source/photos/p19.jpg (tight aspect-matched crop plus 3.5% saturation, 2.5% brightness and 1.5% contrast only), supplied transparent OM/MISA CukCuk logos, BarlowCondensedCaps and Be Vietnam Pro. The large orange/blue blocks were replaced with small edge botanical and muted-beige dot details; real painted font.getbbox() bounds are used for all Vietnamese text and collisions are asserted."
     }
   ]
 }

@@ -16,6 +16,9 @@ QUALITY = 80
 FULL_BLEED = {"p19", "p24", "p26", "p25", "p28", "p20"}
 
 
+OG_VERSION = "v4"
+
+
 def save_webp(im: Image.Image, dst: Path, width: int, quality: int = QUALITY) -> None:
     dst.parent.mkdir(parents=True, exist_ok=True)
     im = im.copy()
@@ -79,9 +82,12 @@ def generated() -> None:
                 save_webp(im, OUT / f"gen/{src.stem}-{w}.webp", w)
     og = ROOT / "site/assets/og"
     og.mkdir(parents=True, exist_ok=True)
-    for name in ("og-thumbnail.jpg", "og-thumbnail-square.jpg"):
+    # Facebook/Zalo cache ảnh theo URL → mỗi lần làm lại thumbnail thì tăng OG_VERSION và sửa og:image trong index.html
+    for old in og.glob("og-*.jpg"):
+        old.unlink()
+    for name, out in (("og-thumbnail.jpg", f"og-cover-{OG_VERSION}.jpg"), ("og-thumbnail-square.jpg", f"og-cover-{OG_VERSION}-square.jpg")):
         if (gen / name).exists():
-            shutil.copy2(gen / name, og / name)
+            shutil.copy2(gen / name, og / out)
 
 
 if __name__ == "__main__":

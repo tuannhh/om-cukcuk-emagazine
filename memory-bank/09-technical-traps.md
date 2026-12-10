@@ -49,3 +49,6 @@ Khi kiểm thử bằng script cuộn + chụp, thêm `wait` 1s trước khi ch�
 ## 13. GSAP `from` trên phần tử căn giữa bằng CSS transform
 - `.eco__node` dùng `transform: translate(-50%,-50%)`; GSAP đọc thành px lúc tải → xoay màn hình/đổi cỡ thì thẻ lệch, cắt mép. Thêm `clearProps` khi xong hiệu ứng.
 - Kim đồng hồ SVG: GSAP bỏ qua `transform-origin` CSS → phải dùng `svgOrigin: '50 50'`.
+
+## 14. Facebook giữ thumbnail cũ theo URL
+- Làm lại thumbnail: chạy `assets-gen/rebuild_thumbnail_v4.py` (Codex viết), tăng `OG_VERSION` trong `scripts/build_images.py`, sửa 3 thẻ `og:image`/`twitter:image` trong index.html sang tên mới, deploy, rồi bấm "Scrape Again" trong Facebook Sharing Debugger.

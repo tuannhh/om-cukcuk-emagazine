@@ -11,3 +11,5 @@
 | 2026-12-11 | Deploy Netlify `om-nuong-misa-cukcuk` | Demo |
 | 2026-12-11 | Góp ý vòng 1: bỏ dòng meta hero; tiêu đề hero mỗi ý một dòng (co theo `cqi`); video bản đồ chạy lặp (thêm mờ dần cuối clip, 370 khung) + bỏ nút Xem lại; chống tách từ ghép (`scripts/vn_nowrap.py`); thu khoảng cách giữa các phần; tiêu đề phân cấp phụ (serif nghiêng) / chính (Phudu) + nhấn từ khoá; số chương & kicker đồng nhất | Phản hồi người phụ trách sau bản v1 |
 | 2026-12-11 | Góp ý vòng 2: chống cache (stamp ?v=), sửa kim đồng hồ (svgOrigin), font tiêu đề Phudu → Barlow Condensed Caps (web + 3 video), sơ đồ "Không thay thế mọi thứ" lệch khi xoay màn hình (clearProps), ảnh mục B thay bằng ảnh "Gọi món nhanh" của cukcuk.vn | Phản hồi người phụ trách |
+| 2026-12-11 | Thumbnail v4 → v4.1 (Codex, PIL): nền kem sáng, logo OM × MISA CukCuk, tiêu đề Barlow Caps, dải 4 → 10, ảnh tập thể p19 (đoàn MISA + OM); tệp web đổi tên `og-cover-v4.jpg` để Facebook lấy ảnh mới | Bản cũ bị chê xấu, font cũ |
+| 2026-12-11 | Tạo kho GitHub riêng tư tuannhh/om-cukcuk-emagazine, đẩy nhánh main | Yêu cầu người phụ trách |
