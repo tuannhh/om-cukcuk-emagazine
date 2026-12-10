@@ -159,7 +159,7 @@ mark { background: linear-gradient(transparent 58%, rgba(242, 169, 59, .38) 58%)
 .hero__inner { width: var(--wrap); margin: 0 auto; display: grid; grid-template-columns: 1.18fr .82fr; gap: clamp(30px, 5vw, 80px); align-items: center; position: relative; z-index: 2; }
 .hero__pre { margin: 0 0 6px; font: italic 500 clamp(22px, 2.3vw, 32px)/1.2 var(--f-serif); color: var(--muted); }
 .hero__text { container-type: inline-size; min-width: 0; }
-.hero__title { margin: 0; font: 800 clamp(36px, 14.2cqi, 116px)/1.1 var(--f-display); color: var(--deep); letter-spacing: -.01em; }
+.hero__title { margin: 0; font: 800 clamp(36px, 13.8cqi, 116px)/1.1 var(--f-display); color: var(--deep); letter-spacing: -.01em; }
 .hero__title .l { display: block; white-space: nowrap; }
 .hero__title .l--sm { font-size: .55em; line-height: 1.15; margin-top: .3em; color: var(--ink); font-weight: 700; }
 .hero__title em { font-style: normal; color: var(--green); }
@@ -495,7 +495,7 @@ mark { background: linear-gradient(transparent 58%, rgba(242, 169, 59, .38) 58%)
   .badge-10 span { font-size: 9px; }
   .hero__text { text-align: left; }
   .pill { margin-bottom: 16px; font-size: 10px; letter-spacing: .08em; padding: 8px 12px 8px 10px; }
-  .hero__title { font-size: clamp(32px, 16.2cqi, 74px); }
+  .hero__title { font-size: clamp(26px, 13.6cqi, 74px); }
   .hero__lead { margin-top: 18px; }
   .scroll-cue { display: none; }
 
