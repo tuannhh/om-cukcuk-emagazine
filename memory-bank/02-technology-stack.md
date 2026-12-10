@@ -9,7 +9,7 @@
 | Ảnh AI | Codex CLI + skill `imagegen` (built-in `image_gen`) | Theo yêu cầu: Codex tạo/xử lý ảnh minh hoạ, cutout nền trong suốt, thumbnail |
 | Xử lý ảnh | Python + Pillow (`scripts/build_images.py`) | Xuất WebP nhiều cỡ (900/1600/2400) |
 | Vector hoá logo OM | vtracer (Python) | Logo gốc trên web chỉ 246px → vector để nét ở mọi cỡ |
-| Font | Phudu (font thương hiệu OM), Be Vietnam Pro, Playfair Display Italic | Đều có dấu tiếng Việt; tự host dạng woff2 (đã subset Latin+Vietnamese) |
+| Font | Tiêu đề: **Barlow Condensed** (Google Fonts, OFL) bản "chỉ in hoa" do `scripts/build_fonts.py` tạo (thay Phudu từ 2026-12-11 vì dấu nhỏ, "ĐỂ"≈"ĐẾ"); thân bài Be Vietnam Pro; trích dẫn Playfair Display Italic | Đều có dấu tiếng Việt; subset woff2 tự host (CSP font-src self) |
 | Hosting | Netlify (site tĩnh) | Theo yêu cầu demo |
 
 Bảng màu (CSS `:root` và `motion/src/theme.ts`): paper `#FBF6EC`, cream `#F8EEDA`, beige `#E2D6BD`, green `#11664F`,

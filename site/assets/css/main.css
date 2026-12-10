@@ -2,7 +2,10 @@
    E-magazine OM Nướng × MISA CukCuk
    Tông OM (xanh lá + kem) làm chủ, điểm nhấn xanh dương CukCuk
    ========================================================= */
-@font-face { font-family: "Phudu"; src: url("../fonts/phudu-var.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url("../fonts/barlowc-caps-300.woff2") format("woff2"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url("../fonts/barlowc-caps-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url("../fonts/barlowc-caps-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url("../fonts/barlowc-caps-800.woff2") format("woff2"); font-weight: 800; font-display: swap; }
 @font-face { font-family: "Be Vietnam Pro"; src: url("../fonts/bvp-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Be Vietnam Pro"; src: url("../fonts/bvp-400i.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
 @font-face { font-family: "Be Vietnam Pro"; src: url("../fonts/bvp-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
@@ -26,7 +29,7 @@
   --white: #fff;
   --radius: 28px;
   --shadow: 0 24px 60px -24px rgba(11, 84, 64, 0.28);
-  --f-display: "Phudu", "Be Vietnam Pro", system-ui, sans-serif;
+  --f-display: "Barlow Condensed", "Be Vietnam Pro", system-ui, sans-serif;
   --f-body: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
   --f-serif: "Playfair", Georgia, serif;
   --wrap: min(1240px, 100% - 2 * var(--gutter));
@@ -67,7 +70,7 @@ mark { background: linear-gradient(transparent 58%, rgba(242, 169, 59, .38) 58%)
 .kicker--blue { color: var(--blue2); }
 .kicker--amber { color: #c77d12; }
 .h2 {
-  margin: 0; font: 700 clamp(36px, 5.2vw, 76px)/1.02 var(--f-display); color: var(--deep);
+  margin: 0; font: 700 clamp(36px, 5.2vw, 76px)/1.12 var(--f-display); color: var(--deep);
   letter-spacing: -.005em; text-wrap: balance;
 }
 .h2__sub { display: block; margin-bottom: .18em; font: italic 500 .5em/1.15 var(--f-serif); color: var(--muted); letter-spacing: 0; text-transform: none; }
@@ -75,7 +78,7 @@ mark { background: linear-gradient(transparent 58%, rgba(242, 169, 59, .38) 58%)
 .h2 em, .h3 em, .share__title em { font-style: normal; color: var(--ember); }
 .h2 em.ck, .h3 em.ck { color: var(--blue2); }
 .h3__sub { display: block; margin-bottom: .15em; font: italic 500 .62em/1.2 var(--f-serif); color: var(--muted); }
-.h3 { margin: 0 0 16px; font: 700 clamp(28px, 3.2vw, 44px)/1.05 var(--f-display); color: var(--deep); text-wrap: balance; }
+.h3 { margin: 0 0 16px; font: 700 clamp(28px, 3.2vw, 44px)/1.14 var(--f-display); color: var(--deep); text-wrap: balance; }
 .prose p { text-wrap: pretty; margin: 0 0 1.15em; font-size: clamp(17px, 1.35vw, 19.5px); line-height: 1.78; color: #2c3a35; }
 .prose b { color: var(--deep); font-weight: 700; }
 .pill {
@@ -156,7 +159,7 @@ mark { background: linear-gradient(transparent 58%, rgba(242, 169, 59, .38) 58%)
 .hero__inner { width: var(--wrap); margin: 0 auto; display: grid; grid-template-columns: 1.18fr .82fr; gap: clamp(30px, 5vw, 80px); align-items: center; position: relative; z-index: 2; }
 .hero__pre { margin: 0 0 6px; font: italic 500 clamp(22px, 2.3vw, 32px)/1.2 var(--f-serif); color: var(--muted); }
 .hero__text { container-type: inline-size; min-width: 0; }
-.hero__title { margin: 0; font: 800 clamp(34px, 11.2cqi, 96px)/.98 var(--f-display); color: var(--deep); letter-spacing: -.01em; }
+.hero__title { margin: 0; font: 800 clamp(36px, 14.2cqi, 116px)/1.1 var(--f-display); color: var(--deep); letter-spacing: -.01em; }
 .hero__title .l { display: block; white-space: nowrap; }
 .hero__title .l--sm { font-size: .55em; line-height: 1.15; margin-top: .3em; color: var(--ink); font-weight: 700; }
 .hero__title em { font-style: normal; color: var(--green); }
@@ -293,6 +296,8 @@ mark { background: linear-gradient(transparent 58%, rgba(242, 169, 59, .38) 58%)
 .features__stack { position: relative; width: 100%; height: 100%; border-radius: 34px; overflow: hidden; box-shadow: 0 40px 80px -40px rgba(20, 40, 90, .45); background: var(--cream); }
 .features__stack img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.08); transition: opacity .8s ease, transform 1.4s cubic-bezier(.2, .8, .2, 1); }
 .features__stack img.is-active { opacity: 1; transform: scale(1); }
+/* ảnh giao diện thật từ cukcuk.vn: giữ trọn khung, nền sáng xanh CukCuk */
+.features__stack img.is-ui, .feature__mimg.is-ui { object-fit: contain; padding: 5% 4%; background: radial-gradient(120% 90% at 70% 20%, #eaf1ff 0%, #f6f8ff 45%, var(--paper) 100%); }
 .features__tabs { position: absolute; left: 24px; bottom: 24px; display: flex; gap: 8px; }
 .features__tabs i { width: 28px; height: 5px; border-radius: 5px; background: rgba(255, 255, 255, .6); transition: .4s; }
 .features__tabs i.is-active { width: 54px; background: #fff; }
@@ -300,7 +305,7 @@ mark { background: linear-gradient(transparent 58%, rgba(242, 169, 59, .38) 58%)
 .feature { min-height: 62vh; display: flex; flex-direction: column; justify-content: center; opacity: .3; transition: opacity .5s; }
 .feature.is-active { opacity: 1; }
 .feature__no { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: var(--blue2); color: #fff; font: 800 24px/1 var(--f-display); margin-bottom: 22px; box-shadow: 0 14px 28px -12px rgba(38, 98, 255, .8); }
-.feature h3 { margin: 0 0 16px; font: 700 clamp(30px, 3vw, 46px)/1.05 var(--f-display); color: var(--deep); }
+.feature h3 { margin: 0 0 16px; font: 700 clamp(30px, 3vw, 46px)/1.14 var(--f-display); color: var(--deep); }
 .feature p { margin: 0; font-size: clamp(17px, 1.3vw, 19px); line-height: 1.75; color: #33423c; }
 .feature__mimg { display: none; }
 
@@ -490,7 +495,7 @@ mark { background: linear-gradient(transparent 58%, rgba(242, 169, 59, .38) 58%)
   .badge-10 span { font-size: 9px; }
   .hero__text { text-align: left; }
   .pill { margin-bottom: 16px; font-size: 10px; letter-spacing: .08em; padding: 8px 12px 8px 10px; }
-  .hero__title { font-size: clamp(30px, 12.8cqi, 60px); }
+  .hero__title { font-size: clamp(32px, 16.2cqi, 74px); }
   .hero__lead { margin-top: 18px; }
   .scroll-cue { display: none; }
 
@@ -594,3 +599,6 @@ mark { background: linear-gradient(transparent 58%, rgba(242, 169, 59, .38) 58%)
 }
 
 p, li, figcaption, .h2__sub { text-wrap: pretty; }
+.feature__mimg.is-ui { aspect-ratio: 10 / 9; }
+/* Khung che (mask) của SplitText: nới trên/dưới để không cắt dấu tiếng Việt (Ể, Ọ, Ị…) */
+div[aria-hidden="true"][style*="overflow: clip"] { padding: .2em .06em .24em; margin: -.2em -.06em -.24em; }

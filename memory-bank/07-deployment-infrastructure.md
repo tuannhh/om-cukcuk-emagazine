@@ -30,7 +30,7 @@ echo "Đọc và thực hiện brief briefs/codex-images.md" | codex exec --skip
 
 ## Deploy Netlify
 ```bash
-npx -y netlify-cli deploy --prod --dir site     # site đã link trong .netlify/ (lần đầu dùng --create-site om-nuong-misa-cukcuk)
+npm run deploy   # = vn_nowrap + stamp ?v= + netlify deploy --prod --dir site (site đã link trong .netlify/)
 ```
 `netlify.toml`: publish = `site`, header bảo mật + cache `/assets/*` 7 ngày, `index.html` không cache.
 Đổi tên miền → phải sửa toàn bộ URL tuyệt đối trong `<head>` (canonical, og:url, og:image, twitter:image).

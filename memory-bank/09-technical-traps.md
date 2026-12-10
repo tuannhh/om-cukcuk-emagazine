@@ -16,7 +16,7 @@
 **Nguyên nhân:** hoá đơn xoay `rotate(1.5deg)` + `body{overflow-x:hidden}` không đủ trên iOS.
 **Cách tránh:** `html, body, main { overflow-x: clip }` và bỏ xoay hoá đơn ở mobile. Kiểm tra lại bằng `document.documentElement.scrollWidth`.
 
-## 5. Phudu chỉ có chữ HOA
+## 5. Tiêu đề luôn in HOA nhờ font (trước là Phudu, nay Barlow Condensed Caps)
 Mọi tiêu đề Phudu hiển thị in hoa (đặc trưng font OM) — đừng "sửa" bằng text-transform; muốn chữ thường dùng Be Vietnam Pro/Playfair.
 
 ## 6. Logo OM gốc chỉ 246×96 px
@@ -35,5 +35,17 @@ Khi kiểm thử bằng script cuộn + chụp, thêm `wait` 1s trước khi ch�
 - Bẫy kèm: GSAP SplitText mặc định `reduceWhiteSpace: true` dùng `/\s+/` → biến U+00A0 thành dấu cách thường. Trong `main.js` mọi SplitText phải có `wordDelimiter: ' ', reduceWhiteSpace: false, prepareText: keepNbsp`.
 - Kiểm tra: đoạn JS dò từng chỗ xuống dòng (cặp "cuối dòng / đầu dòng") ở 1440 và 375 px, soát bằng mắt.
 
-## 10. Glyph "Ể" của Phudu
+## 10. Glyph "Ể" của Phudu (đã thay font)
 - Dấu hỏi trên chữ Ê hoa của Phudu ở cỡ nhỏ trông gần giống dấu sắc ("ĐỂ" ~ "ĐẾ"). Mã ký tự đúng (U+1EC3) — là thiết kế font, không phải lỗi dữ liệu.
+
+## 11. Trình duyệt giữ CSS/JS/video cũ 7 ngày
+- `netlify.toml` cho `/assets/*` cache 7 ngày; deploy xong người xem vẫn thấy bản cũ dù index.html mới.
+- Cách làm: `scripts/stamp_assets.py` gắn `?v=<md5 nội dung>` vào mọi đường dẫn assets trong index.html (trừ .woff2 — để khớp URL preload/@font-face; đổi font thì **đổi tên tệp**).
+- Luôn deploy bằng `npm run deploy` (= vn_nowrap → stamp → netlify). Chạy thẳng `netlify deploy` là bỏ qua bước này.
+
+## 12. Đổi font tiêu đề
+- Barlow Condensed có chữ thường; thiết kế dựa trên font chỉ-in-hoa → `scripts/build_fonts.py` trỏ chữ thường về glyph hoa trong cmap, xuất woff2 (web) + TTF (Remotion `motion/public/fonts/BarlowCondensedCaps-*`). Đổi font thì chạy lại script này và render lại video (`cd motion && node render.mjs`, rồi nén ffmpeg crf 27–28).
+
+## 13. GSAP `from` trên phần tử căn giữa bằng CSS transform
+- `.eco__node` dùng `transform: translate(-50%,-50%)`; GSAP đọc thành px lúc tải → xoay màn hình/đổi cỡ thì thẻ lệch, cắt mép. Thêm `clearProps` khi xong hiệu ứng.
+- Kim đồng hồ SVG: GSAP bỏ qua `transform-origin` CSS → phải dùng `svgOrigin: '50 50'`.

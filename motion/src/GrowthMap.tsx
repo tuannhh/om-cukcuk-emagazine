@@ -298,7 +298,7 @@ export const GrowthMap: React.FC<{ vertical?: boolean }> = ({ vertical = false }
             fontFamily: FONT.display,
             fontWeight: 700,
             fontSize: vertical ? 74 : 70,
-            lineHeight: 1.02,
+            lineHeight: 1.14,
             marginTop: 18,
             color: C.deep,
           }}

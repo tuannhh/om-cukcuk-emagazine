@@ -10,3 +10,4 @@
 | 2026-12-11 | Sửa: hero-in không hiện, tràn ngang mobile, khung giải thưởng vỡ dòng, timeline mobile, poster phim | Kiểm thử desktop 1440 + mobile 375 |
 | 2026-12-11 | Deploy Netlify `om-nuong-misa-cukcuk` | Demo |
 | 2026-12-11 | Góp ý vòng 1: bỏ dòng meta hero; tiêu đề hero mỗi ý một dòng (co theo `cqi`); video bản đồ chạy lặp (thêm mờ dần cuối clip, 370 khung) + bỏ nút Xem lại; chống tách từ ghép (`scripts/vn_nowrap.py`); thu khoảng cách giữa các phần; tiêu đề phân cấp phụ (serif nghiêng) / chính (Phudu) + nhấn từ khoá; số chương & kicker đồng nhất | Phản hồi người phụ trách sau bản v1 |
+| 2026-12-11 | Góp ý vòng 2: chống cache (stamp ?v=), sửa kim đồng hồ (svgOrigin), font tiêu đề Phudu → Barlow Condensed Caps (web + 3 video), sơ đồ "Không thay thế mọi thứ" lệch khi xoay màn hình (clearProps), ảnh mục B thay bằng ảnh "Gọi món nhanh" của cukcuk.vn | Phản hồi người phụ trách |

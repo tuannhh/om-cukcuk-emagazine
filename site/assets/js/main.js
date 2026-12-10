@@ -348,7 +348,9 @@
   activate(0);
 
   /* ---------- hệ sinh thái ---------- */
-  gsap.from('.eco__node', { scale: 0.6, opacity: 0, duration: 1, stagger: 0.12, ease: 'back.out(1.7)', scrollTrigger: { trigger: '[data-eco]', start: 'top 70%' } });
+  // .eco__node được căn giữa bằng CSS transform: GSAP sẽ "đóng băng" translate theo px lúc tải trang
+  // → xoay màn hình/đổi cỡ làm thẻ lệch. Xong hiệu ứng thì trả transform lại cho CSS.
+  gsap.from('.eco__node', { scale: 0.6, opacity: 0, duration: 1, stagger: 0.12, ease: 'back.out(1.7)', clearProps: 'transform,translate,rotate,scale,opacity', scrollTrigger: { trigger: '[data-eco]', start: 'top 70%' } });
   gsap.from('.eco__lines path', { opacity: 0, duration: 1, stagger: 0.1, scrollTrigger: { trigger: '[data-eco]', start: 'top 65%' } });
 
   /* ---------- hoá đơn in từng dòng ---------- */
@@ -367,8 +369,9 @@
   if (clock) {
     // 18:00 → 23:40 theo cuộn
     const st = { trigger: clock.closest('.night'), start: 'top 80%', end: 'bottom 30%', scrub: 0.6 };
-    gsap.fromTo('.clock__h', { rotate: 180 }, { rotate: 330 + 20, ease: 'none', scrollTrigger: st });
-    gsap.fromTo('.clock__m', { rotate: 0 }, { rotate: 360 * 5 + 240, ease: 'none', scrollTrigger: st });
+    // SVG: phải xoay quanh tâm mặt đồng hồ bằng svgOrigin (GSAP bỏ qua transform-origin của CSS)
+    gsap.fromTo('.clock__h', { rotation: 180, svgOrigin: '50 50' }, { rotation: 350, svgOrigin: '50 50', ease: 'none', scrollTrigger: st });
+    gsap.fromTo('.clock__m', { rotation: 0, svgOrigin: '50 50' }, { rotation: 360 * 5 + 240, svgOrigin: '50 50', ease: 'none', scrollTrigger: st });
   }
 
   /* ---------- dòng thời gian ---------- */

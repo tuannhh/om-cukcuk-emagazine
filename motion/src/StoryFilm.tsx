@@ -84,7 +84,7 @@ const PhotoScene: React.FC<{
           <span style={{ fontWeight: 800, fontSize: 21, letterSpacing: 3, color: C.green }}>{kicker}</span>
         </div>
         <Reveal delay={14}>
-          <div style={{ fontFamily: FONT.display, fontWeight: 700, fontSize: 62, lineHeight: 1.04, color: C.deep, marginTop: 18 }}>
+          <div style={{ fontFamily: FONT.display, fontWeight: 700, fontSize: 62, lineHeight: 1.14, color: C.deep, marginTop: 18 }}>
             {title}
           </div>
         </Reveal>

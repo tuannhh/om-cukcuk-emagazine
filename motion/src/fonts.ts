@@ -5,7 +5,10 @@ let started = false;
 export const ensureFonts = () => {
   if (started) return;
   started = true;
-  loadFont({ family: 'Phudu', url: staticFile('fonts/Phudu.ttf'), weight: '300 900' });
+  loadFont({ family: 'Barlow Condensed', url: staticFile('fonts/BarlowCondensedCaps-Light.ttf'), weight: '300' });
+  loadFont({ family: 'Barlow Condensed', url: staticFile('fonts/BarlowCondensedCaps-SemiBold.ttf'), weight: '600' });
+  loadFont({ family: 'Barlow Condensed', url: staticFile('fonts/BarlowCondensedCaps-Bold.ttf'), weight: '700' });
+  loadFont({ family: 'Barlow Condensed', url: staticFile('fonts/BarlowCondensedCaps-ExtraBold.ttf'), weight: '800' });
   loadFont({ family: 'Be Vietnam Pro', url: staticFile('fonts/BeVietnamPro-Medium.ttf'), weight: '500' });
   loadFont({ family: 'Be Vietnam Pro', url: staticFile('fonts/BeVietnamPro-Bold.ttf'), weight: '700' });
   loadFont({ family: 'Be Vietnam Pro', url: staticFile('fonts/BeVietnamPro-ExtraBold.ttf'), weight: '800' });

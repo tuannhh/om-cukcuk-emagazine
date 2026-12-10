@@ -12,7 +12,7 @@ export const C = {
   ember: '#E8662E',
 };
 export const FONT = {
-  display: 'Phudu',
+  display: 'Barlow Condensed',
   body: 'Be Vietnam Pro',
   serif: 'Playfair Italic',
 };

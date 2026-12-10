@@ -51,6 +51,7 @@ WEB = {
     "DSC8514-min.png.webp": "om-cua-so",
     "award-web-con-lon.jpeg.webp": "om-giai-thuong",
     "img-hero.webp": "cukcuk-pos",
+    "img-solution-1.webp": "cukcuk-goi-mon",  # cukcuk.vn — "Gọi món nhanh"
 }
 
 
@@ -60,7 +61,7 @@ def web() -> None:
         if not src.exists():
             continue
         im = Image.open(src)
-        keep_alpha = im.mode in ("RGBA", "LA", "P") and slug == "cukcuk-pos"
+        keep_alpha = im.mode in ("RGBA", "LA", "P") and slug in ("cukcuk-pos", "cukcuk-goi-mon")
         im = im.convert("RGBA" if keep_alpha else "RGB")
         for w in (900, 1600):
             save_webp(im, OUT / f"web/{slug}-{w}.webp", w)
