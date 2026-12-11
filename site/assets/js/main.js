@@ -12,11 +12,8 @@
   const hasGsap = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
 
   /* ---------- chia sẻ (luôn chạy, kể cả khi thư viện lỗi) ---------- */
-  const shareUrl = () => {
-    const local = /^(localhost|127\.|192\.168\.)/.test(location.hostname) || location.protocol === 'file:';
-    const canonical = $('link[rel="canonical"]')?.href;
-    return local && canonical ? canonical : location.origin + location.pathname;
-  };
+  // Luôn chia sẻ đúng URL chuẩn (canonical) → Facebook gom một bài, không lệch giữa /index.html, ?utm=…, http/https
+  const shareUrl = () => $('link[rel="canonical"]')?.href || location.origin + location.pathname;
   const toast = (msg) => {
     const t = $('[data-toast]');
     if (!t) return;

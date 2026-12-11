@@ -7,8 +7,9 @@
     "images": "python3 scripts/build_images.py",
     "vendor": "node scripts/copy_vendor.mjs",
     "dev": "python3 -m http.server 8140 -d site",
-    "deploy": "npm run prepare-site && npx -y netlify-cli deploy --prod --dir site",
-    "prepare-site": "python3 scripts/vn_nowrap.py site/index.html && python3 scripts/stamp_assets.py"
+    "deploy": "node -e \"console.error('Nhánh deploy/cukcuk KHÔNG đẩy Netlify. Dùng: npm run package:cukcuk (hoặc quay về main để deploy Netlify).'); process.exit(1)\"",
+    "prepare-site": "python3 scripts/vn_nowrap.py site/index.html && python3 scripts/stamp_assets.py",
+    "package:cukcuk": "npm run prepare-site && python3 scripts/package_cukcuk.py --url ${CUKCUK_URL:-https://www.cukcuk.vn/e-magazine/om-nuong/}"
   },
   "devDependencies": {
     "gsap": "^3.13.0",

@@ -4,3 +4,4 @@ motion/node_modules/
 .DS_Store
 motion/render.log
 assets-gen/*.log
+dist/
