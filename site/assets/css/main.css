@@ -309,9 +309,6 @@ mark { background: linear-gradient(transparent 58%, rgba(242, 169, 59, .38) 58%)
 .features__stack img.is-active { opacity: 1; transform: scale(1); }
 /* ảnh giao diện thật từ cukcuk.vn: giữ trọn khung, nền sáng xanh CukCuk */
 .features__stack img.is-ui, .feature__mimg.is-ui { object-fit: contain; padding: 5% 4%; background: radial-gradient(120% 90% at 70% 20%, #eaf1ff 0%, #f6f8ff 45%, var(--paper) 100%); }
-/* sơ đồ kết nối (cukcuk.vn): giữ trọn hình, phóng nhẹ để chữ dễ đọc, nền trùng màu sơ đồ */
-.features__stack img.is-diagram { padding: 0; background: #f6f8fd; }
-.features__stack img.is-diagram.is-active { transform: none; padding: 2% 1.5%; }
 .features__tabs { position: absolute; left: 24px; bottom: 24px; display: flex; gap: 8px; }
 .features__tabs i { width: 28px; height: 5px; border-radius: 5px; background: rgba(255, 255, 255, .6); transition: .4s; }
 .features__tabs i.is-active { width: 54px; background: #fff; }
@@ -614,11 +611,6 @@ mark { background: linear-gradient(transparent 58%, rgba(242, 169, 59, .38) 58%)
 
 p, li, figcaption, .h2__sub { text-wrap: pretty; }
 .feature__mimg.is-ui { aspect-ratio: 10 / 9; }
-/* điện thoại: sơ đồ hiện TRỌN, không cắt; chạm để mở ảnh lớn */
-.feature__mzoom { aspect-ratio: auto !important; padding: 3% 2%; background: #f6f8fd; overflow: hidden; }
-.feature__mzoom img { display: block; width: 100%; height: auto; }
-.feature__mhint { display: none; }
-@media (max-width: 760px) { .feature__mhint { display: block; order: -1; margin: -12px 0 18px; font-size: 13px; color: var(--muted); text-align: center; } }
 /* Khung che (mask) của SplitText: nới trên/dưới để không cắt dấu tiếng Việt (Ể, Ọ, Ị…) */
 div[aria-hidden="true"][style*="overflow: clip"] { padding: .2em .06em .24em; margin: -.2em -.06em -.24em; }
 
@@ -627,4 +619,30 @@ div[aria-hidden="true"][style*="overflow: clip"] { padding: .2em .06em .24em; ma
   .hero__art.hero__art--photo { aspect-ratio: 4 / 3.2; width: 100%; max-width: 520px; }
   .hero__art--photo .arch { border-radius: 24px; }
   .hero__art--photo .badge-10 { right: -3%; top: -6%; }
+}
+
+/* ---------- sơ đồ kết nối MISA CukCuk (mục C) — SVG vẽ lại, có chuyển động ---------- */
+.eco2 { background: radial-gradient(110% 80% at 50% 55%, #f4f7ff 0%, #f8faff 55%, #fbfcff 100%); }
+.features__stack .eco2 { position: absolute; inset: 0; display: grid; place-items: center; padding: 3% 3.5%; opacity: 0; transition: opacity .8s ease; }
+.features__stack .eco2.is-active { opacity: 1; }
+.eco2__svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.feature__mimg.eco2 { aspect-ratio: auto; height: auto; padding: 14px 10px 6px; }
+.eco2 text { font-family: var(--f-body); }
+.eco2 .e-t { font-weight: 600; fill: #334155; text-anchor: middle; }
+.eco2 .e-ct { font-weight: 500; fill: #334155; text-anchor: middle; }
+.eco2 .e-ct--hl { font-weight: 700; fill: #fff; }
+.eco2 .e-bx { font-weight: 600; text-anchor: middle; }
+.eco2 .e-lb { font-weight: 700; letter-spacing: .14em; fill: #8a96ab; text-anchor: middle; }
+.eco2 .e-hubt { font-weight: 700; fill: #2251e0; text-anchor: middle; }
+.eco2 .e-ln { fill: none; stroke: #b9c8ec; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.eco2 .e-ln--soft { stroke: #cdd7ef; stroke-dasharray: 2 7; }
+.eco2 .e-ln--hl { stroke-width: 3; stroke-dasharray: 10 9; animation: eco2-flow 1s linear infinite; }
+.eco2 .e-ln--misa { stroke-width: 3; stroke-opacity: .85; stroke-dasharray: 9 7; }
+.eco2 .e-pulse { transform-box: fill-box; transform-origin: center; animation: eco2-pulse 2.8s cubic-bezier(.2, .7, .3, 1) infinite; }
+.eco2 .e-pulse--2 { animation-delay: 1.4s; }
+@keyframes eco2-flow { to { stroke-dashoffset: -19; } }
+@keyframes eco2-pulse { 0% { transform: scale(1); opacity: .55; } 100% { transform: scale(1.7); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .eco2 .e-pk, .eco2 .e-pulse { display: none; }
+  .eco2 .e-ln--hl { animation: none; }
 }
