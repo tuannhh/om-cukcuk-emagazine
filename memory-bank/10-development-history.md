@@ -15,4 +15,4 @@
 | 2026-12-11 | Tạo kho GitHub riêng tư tuannhh/om-cukcuk-emagazine, đẩy nhánh main | Yêu cầu người phụ trách |
 | 2026-12-11 | Tiêu đề hero bị cắt "CUKCUK" trên điện thoại: cỡ chữ 16.2cqi → 13.6cqi (mobile), 14.2 → 13.8cqi (desktop); dòng dài nhất "CHỌN MISA CUKCUK" rộng ≈ 6.9em nên cỡ chữ phải ≤ 14.4cqi | Góp ý trên Android |
 | 2026-12-11 | Góp ý vòng 3: trích dẫn lớn căn giữa, rộng 1200px, giãn dòng 1.5, bỏ balance; SplitText dòng dùng autoSplit (tách lại khi đổi khổ); giãn dòng tiêu đề (1.2) + chữ nghiêng (1.4); video bản đồ: tiêu đề "Một đầu mối quản lý cho cả chuỗi" một dòng, bản dọc căn giữa | Góp ý người phụ trách |
-| 2026-12-11 | Bỏ tên sản phẩm ngoài MISA (KiotViet, Sapo, iPOS, CRM) → "phần mềm bán hàng", "phần mềm chấm công"; bỏ thẻ ghi chú KiotViet/Sapo (đoạn đó dùng `.prose-grid--solo`); đầu trang khổ dọc căn giữa chữ theo hình | Góp ý người phụ trách |
+| 2026-12-11 | Bỏ tên sản phẩm ngoài MISA (KiotViet, Sapo, iPOS, CRM) → "phần mềm bán hàng", "phần mềm chấm công" (ô CRM ghi "Phần mềm quản lý khách hàng"); bỏ thẻ ghi chú KiotViet/Sapo (đoạn đó dùng `.prose-grid--solo`); đầu trang khổ dọc căn giữa chữ theo hình | Góp ý người phụ trách |
