@@ -347,6 +347,24 @@
   feats.forEach((f, i) => ST.create({ trigger: f, start: 'top 60%', end: 'bottom 60%', onToggle: (s) => s.isActive && activate(i) }));
   activate(0);
 
+  /* ---------- sơ đồ kết nối MISA CukCuk (mục C): dựng dần khi lần đầu xuất hiện ---------- */
+  $$('[data-eco2]').forEach((el) => {
+    const desk = el.matches('[data-feature-img]');
+    const q = (s) => el.querySelectorAll(s);
+    const tl = gsap.timeline({ paused: true, defaults: { ease: 'expo.out' } });
+    tl.from(q('.e-ring'), { scale: 0.4, opacity: 0, transformOrigin: '50% 50%', duration: 1.2, stagger: 0.1 })
+      .from(q('.e-hub'), { scale: 0.3, opacity: 0, transformOrigin: '50% 50%', duration: 0.9, ease: 'back.out(1.8)' }, 0.1)
+      .from(q('.e-pc'), { y: -24, opacity: 0, duration: 0.8, stagger: 0.09 }, 0.25)
+      .from(q('.e-chip:not(.e-chip--hl)'), { scale: 0.5, opacity: 0, transformOrigin: '50% 50%', duration: 0.7, stagger: 0.06, ease: 'back.out(1.7)' }, 0.45)
+      .from(q('.e-ln'), { opacity: 0, duration: 0.8, stagger: 0.03 }, 0.5)
+      .from(q('.e-chip--hl'), { scale: 0.6, opacity: 0, transformOrigin: '50% 50%', duration: 0.8, ease: 'back.out(2)' }, 0.9)
+      .from(q('.e-bt'), { y: 26, opacity: 0, duration: 0.8, stagger: 0.07 }, 1.0)
+      .from(q('.e-pk, .e-lb, .e-hubt'), { opacity: 0, duration: 0.6 }, 1.3);
+    if (reduce) { tl.progress(1); return; }
+    const trig = desk ? $('[data-feature="2"]') : el;
+    ST.create({ trigger: trig, start: desk ? 'top 60%' : 'top 82%', once: true, onEnter: () => tl.play() });
+  });
+
   /* ---------- hệ sinh thái ---------- */
   // .eco__node được căn giữa bằng CSS transform: GSAP sẽ "đóng băng" translate theo px lúc tải trang
   // → xoay màn hình/đổi cỡ làm thẻ lệch. Xong hiệu ứng thì trả transform lại cho CSS.
