@@ -160,7 +160,7 @@ const BigNumber: React.FC = () => {
               <div style={{ fontFamily: FONT.display, fontSize: 64, fontWeight: 700 }}>chi nhánh</div>
             </Reveal>
             <Reveal delay={40} y={16}>
-              <div style={{ fontSize: 30, fontWeight: 500, opacity: 0.92 }}>trong 2 năm · hơn 1.000 lượt khách mỗi ngày cao điểm</div>
+              <div style={{ fontSize: 30, fontWeight: 500, opacity: 0.92 }}>trong 2 năm · hơn 2.500 lượt khách mỗi ngày cao điểm</div>
             </Reveal>
           </div>
         </div>
