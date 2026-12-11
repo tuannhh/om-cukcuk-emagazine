@@ -56,3 +56,6 @@ Khi kiểm thử bằng script cuộn + chụp, thêm `wait` 1s trước khi ch�
 ## 15. SplitText tách dòng chỉ một lần
 - Dòng bị "kẹt" theo bề ngang lúc tải (xoay máy, kéo cửa sổ → chữ ngắt sớm, bên phải trống). Dùng `autoSplit: true` + `onSplit: (self) => gsap.from(self.lines, …)`.
 - SplitText ghi `text-align:start` vào từng dòng → muốn căn giữa phải ép `text-align:center !important` cho `p > div, p > div > div`.
+
+## 16. Không nêu tên sản phẩm ngoài MISA
+- Mọi chỗ nói đến phần mềm khác chỉ ghi chung "phần mềm bán hàng", "phần mềm chấm công"… (yêu cầu 2026-12-11).

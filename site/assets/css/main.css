@@ -256,6 +256,8 @@ mark { background: linear-gradient(transparent 58%, rgba(242, 169, 59, .38) 58%)
 .note span { font-size: 14.5px; color: var(--muted); line-height: 1.5; }
 .note__pin { font-size: 20px; }
 .note--amber { border-color: var(--amber); }
+/* khối chữ không có thẻ ghi chú: giữ thẳng lề với các đoạn có ghi chú */
+@media (min-width: 1101px) { .prose-grid--solo > .prose { grid-column: 2; } }
 .note--blue { border-color: var(--blue2); }
 .note--blue b { color: var(--blue2); }
 
@@ -486,7 +488,7 @@ mark { background: linear-gradient(transparent 58%, rgba(242, 169, 59, .38) 58%)
 
   .hero { min-height: auto; padding: calc(var(--top-h) + 14px) 0 70px; }
   .hero__inner { grid-template-columns: 1fr; gap: 18px; }
-  .hero__art { order: -1; max-width: 420px; width: 88%; aspect-ratio: 4 / 4.4; margin-top: 8px; }
+  .hero__art { order: -1; max-width: 480px; width: 88%; aspect-ratio: 4 / 4.4; margin-top: 8px; }
   .arch { border-radius: 999px 999px 26px 26px; box-shadow: 0 30px 60px -30px rgba(11, 84, 64, .55), 0 0 0 7px #fff; }
   .f-leaf { width: 50%; right: -18%; top: -4%; }
   .f-grill { width: 44%; left: -14%; bottom: -6%; }
@@ -495,10 +497,10 @@ mark { background: linear-gradient(transparent 58%, rgba(242, 169, 59, .38) 58%)
   .badge-10 { width: 92px; height: 92px; right: -6%; top: 30%; }
   .badge-10 b { font-size: 25px; }
   .badge-10 span { font-size: 9px; }
-  .hero__text { text-align: left; }
+  .hero__text { text-align: center; }
   .pill { margin-bottom: 16px; font-size: 10px; letter-spacing: .08em; padding: 8px 12px 8px 10px; }
   .hero__title { font-size: clamp(26px, 13.6cqi, 74px); }
-  .hero__lead { margin-top: 18px; }
+  .hero__lead { margin: 18px auto 0; max-width: 34em; text-wrap: balance; }
   .scroll-cue { display: none; }
 
   .stats { grid-template-columns: 1fr; gap: 14px; }
