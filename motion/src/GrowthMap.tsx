@@ -135,6 +135,31 @@ export const GrowthMap: React.FC<{ vertical?: boolean }> = ({ vertical = false }
             </g>
           );
         })}
+        {/* nối cơ sở thứ 11 (sắp mở) về MISA CukCuk: nét đứt màu cam */}
+        {frame >= NEXT_AT &&
+          (() => {
+            const a = toPx(NEXT);
+            const b = center;
+            const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+            const c = { x: mid.x + (b.y - a.y) * 0.14, y: mid.y - (b.x - a.x) * 0.14 }; // uốn ngược chiều để né cơ sở 3
+            const d = `M ${a.x} ${a.y} Q ${c.x} ${c.y} ${b.x} ${b.y}`;
+            const draw = interpolate(frame, [NEXT_AT + 2, NEXT_AT + 30], [1, 0], {
+              extrapolateLeft: 'clamp',
+              extrapolateRight: 'clamp',
+              easing: Easing.out(Easing.cubic),
+            });
+            const t = (((frame - NEXT_AT) / 60) % 1 + 1) % 1;
+            const q = quad(b, c, a, Easing.inOut(Easing.quad)(t));
+            return (
+              <g>
+                <mask id="m11" maskUnits="userSpaceOnUse" x={0} y={0} width={width} height={height}>
+                  <path d={d} fill="none" stroke="#fff" strokeWidth={10} strokeLinecap="round" pathLength={1} strokeDasharray="1" strokeDashoffset={draw} />
+                </mask>
+                <path d={d} fill="none" stroke={C.amber} strokeWidth={3} strokeLinecap="round" strokeDasharray="10 11" strokeDashoffset={-frame * 0.9} mask="url(#m11)" />
+                {draw < 0.05 && <circle cx={q.x} cy={q.y} r={6} fill={C.amber} opacity={Math.sin(t * Math.PI)} />}
+              </g>
+            );
+          })()}
       </svg>
 
       {/* chi nhánh */}
@@ -243,7 +268,7 @@ export const GrowthMap: React.FC<{ vertical?: boolean }> = ({ vertical = false }
               fontWeight: 700,
             }}
           >
-            Sắp mở · Gigamall Thủ Đức
+            Sắp mở cơ sở thứ 11
           </div>
         </div>
       )}
