@@ -11,6 +11,18 @@
   const isMobile = () => matchMedia('(max-width: 760px)').matches;
   const hasGsap = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
 
+  /* ---------- sơ đồ vuốt ngang trên điện thoại: mở ra ở giữa sơ đồ ---------- */
+  document.querySelectorAll('[data-mscroll]').forEach((el) => {
+    const center = () => { el.scrollLeft = (el.scrollWidth - el.clientWidth) / 2; };
+    const img = el.querySelector('img');
+    if (img) img.addEventListener('load', center, { once: true });
+    // ảnh lazy: căn giữa lần đầu khi sơ đồ lọt vào màn hình (lúc đó mới có bề ngang thật)
+    const io = new IntersectionObserver((es) => {
+      if (es.some((e) => e.isIntersecting) && el.scrollWidth > el.clientWidth) { center(); io.disconnect(); }
+    });
+    io.observe(el);
+  });
+
   /* ---------- chia sẻ (luôn chạy, kể cả khi thư viện lỗi) ---------- */
   const shareUrl = () => {
     const local = /^(localhost|127\.|192\.168\.)/.test(location.hostname) || location.protocol === 'file:';

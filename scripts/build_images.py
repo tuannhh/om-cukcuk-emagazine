@@ -55,6 +55,9 @@ WEB = {
     "award-web-con-lon.jpeg.webp": "om-giai-thuong",
     "img-hero.webp": "cukcuk-pos",
     "img-solution-1.webp": "cukcuk-goi-mon",  # cukcuk.vn — "Gọi món nhanh"
+    "img-ecosystem.webp": "cukcuk-he-sinh-thai",  # cukcuk.vn — sơ đồ kết nối
+    "om-ve-khach-nang-ly.jpg": "om-khach-nang-ly",  # omnuong.vn/ve-om-nuong — ảnh đầu trang
+    "om-ve-ban-tiec-dem.jpg": "om-ban-tiec-dem",  # omnuong.vn/ve-om-nuong — mục 04
 }
 
 
@@ -64,10 +67,10 @@ def web() -> None:
         if not src.exists():
             continue
         im = Image.open(src)
-        keep_alpha = im.mode in ("RGBA", "LA", "P") and slug in ("cukcuk-pos", "cukcuk-goi-mon")
+        keep_alpha = im.mode in ("RGBA", "LA", "P") and slug in ("cukcuk-pos", "cukcuk-goi-mon", "cukcuk-he-sinh-thai")
         im = im.convert("RGBA" if keep_alpha else "RGB")
-        for w in (900, 1600):
-            save_webp(im, OUT / f"web/{slug}-{w}.webp", w)
+        for w in (900, 1600) + ((2400,) if slug == "cukcuk-he-sinh-thai" else ()):
+            save_webp(im, OUT / f"web/{slug}-{w}.webp", w, 88 if slug == "cukcuk-he-sinh-thai" else QUALITY)
 
 
 def generated() -> None:
