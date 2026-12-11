@@ -311,7 +311,7 @@ mark { background: linear-gradient(transparent 58%, rgba(242, 169, 59, .38) 58%)
 .features__stack img.is-ui, .feature__mimg.is-ui { object-fit: contain; padding: 5% 4%; background: radial-gradient(120% 90% at 70% 20%, #eaf1ff 0%, #f6f8ff 45%, var(--paper) 100%); }
 /* sơ đồ kết nối (cukcuk.vn): giữ trọn hình, phóng nhẹ để chữ dễ đọc, nền trùng màu sơ đồ */
 .features__stack img.is-diagram { padding: 0; background: #f6f8fd; }
-.features__stack img.is-diagram.is-active { transform: scale(1.16); }
+.features__stack img.is-diagram.is-active { transform: none; padding: 2% 1.5%; }
 .features__tabs { position: absolute; left: 24px; bottom: 24px; display: flex; gap: 8px; }
 .features__tabs i { width: 28px; height: 5px; border-radius: 5px; background: rgba(255, 255, 255, .6); transition: .4s; }
 .features__tabs i.is-active { width: 54px; background: #fff; }
@@ -614,9 +614,9 @@ mark { background: linear-gradient(transparent 58%, rgba(242, 169, 59, .38) 58%)
 
 p, li, figcaption, .h2__sub { text-wrap: pretty; }
 .feature__mimg.is-ui { aspect-ratio: 10 / 9; }
-.feature__mscroll { aspect-ratio: auto !important; overflow-x: auto; overscroll-behavior-x: contain; background: #f6f8fd; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-.feature__mscroll::-webkit-scrollbar { display: none; }
-.feature__mscroll img { display: block; width: 210%; max-width: none; height: auto; }
+/* điện thoại: sơ đồ hiện TRỌN, không cắt; chạm để mở ảnh lớn */
+.feature__mzoom { aspect-ratio: auto !important; padding: 3% 2%; background: #f6f8fd; overflow: hidden; }
+.feature__mzoom img { display: block; width: 100%; height: auto; }
 .feature__mhint { display: none; }
 @media (max-width: 760px) { .feature__mhint { display: block; order: -1; margin: -12px 0 18px; font-size: 13px; color: var(--muted); text-align: center; } }
 /* Khung che (mask) của SplitText: nới trên/dưới để không cắt dấu tiếng Việt (Ể, Ọ, Ị…) */
